@@ -1,0 +1,50 @@
+{
+  "model_name": "Instacart Next-Order Reorder Predictor (HGB)",
+  "version": "1.0",
+  "owner": "Data Science Team",
+  "date": "2026-08-18",
+  "intended_use": "Personalized reorder assistance and product discovery: given a customer's full prior purchase history, rank products by probability of being reordered in the customer's next order (recommendation / merchandising opportunity). Not for revenue, pricing, or profitability decisions.",
+  "methodology": "CRISP-DM (Phase 06); temporal prior -> train validation (no random split); leakage-free features built only from prior; class-balanced models (class_weight='balanced'); baseline-first (Phase 05 B1/B2/B3).",
+  "features": [
+    "u_n_orders",
+    "u_n_items",
+    "u_reorder_rate",
+    "u_n_unique_prods",
+    "u_avg_basket",
+    "p_n_orders",
+    "p_n_users",
+    "p_reorder_rate",
+    "p_n_items",
+    "up_n_purchases",
+    "up_n_reorders",
+    "up_reorder_rate",
+    "up_days_since",
+    "up_orders_since",
+    "up_freq",
+    "up_in_history"
+  ],
+  "target": "product in next order (train order)",
+  "label_definition": "1 if the candidate product appears in the customer's next order (train order); 0 otherwise.",
+  "training_data": "Instacart prepared Parquet (Phase 03): prepared_order_products_prior (features) -> prepared_order_products_train (labels). 78,726 training users / 52,483 held-out users (seed 42).",
+  "evaluation": {
+    "held_out_users": 52483,
+    "eval_candidates": 8289688,
+    "positive_rate_eval": 0.0666,
+    "lr_roc_auc": 0.8241,
+    "lr_pr_auc": 0.2787,
+    "hgb_roc_auc": 0.9272,
+    "hgb_pr_auc": 0.6952,
+    "hgb_hitrate_10": 0.9884,
+    "hgb_ndcg_10": 0.7842,
+    "b2_benchmark_hitrate_10": 0.8504
+  },
+  "operating_threshold": 0.5,
+  "ethical_considerations": "Anonymized public dataset; no PII. Reorder prediction may reinforce purchase habits; framed as assistance/discovery, not nudging manipulation. Monitor for segment fairness.",
+  "limitations": "2017 historical snapshot; concept drift expected. Candidate universe limited to history + top-100 popular + train positives (long-tail discovery limited). Permutation importance is stochastic (n_repeats=3, n_jobs=2). No revenue/price data by design; no causal claims.",
+  "artifacts": [
+    "model_hgb.pkl",
+    "model_lr.pkl",
+    "p06_results.json",
+    "model_card.json"
+  ]
+}

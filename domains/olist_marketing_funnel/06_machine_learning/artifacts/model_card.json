@@ -1,0 +1,87 @@
+{
+    "model_name": "Olist Marketing Funnel Conversion Predictor",
+    "version": "1.1",
+    "algorithm": "LogisticRegression (sklearn)",
+    "trained_at": "2026-08-24T16:45:08.121898Z",
+    "selection": {
+        "rule": "Highest mean five-fold cross-validated PR-AUC",
+        "selected": "Logistic Regression",
+        "result": 0.2550454162363456
+    },
+    "intended_use": {
+        "primary_use": "Rank incoming MQLs for human-reviewed SDR outreach prioritisation",
+        "out_of_scope": [
+            "Autonomous acceptance or rejection of a seller",
+            "Predicting deal revenue size",
+            "Scoring leads from unvalidated markets or time periods"
+        ]
+    },
+    "features": {
+        "count": 9,
+        "names": [
+            "landing_page_id",
+            "origin",
+            "contact_year",
+            "contact_month",
+            "contact_quarter",
+            "contact_dayofweek",
+            "contact_weekend",
+            "channel_name",
+            "has_declared_revenue"
+        ],
+        "description": "Nine first-contact fields used consistently by training and deployment."
+    },
+    "target": {
+        "name": "is_converted",
+        "definition": "1 = MQL matched to a closed deal; 0 = not observed as closed won",
+        "base_rate": 0.10525
+    },
+    "leakage_controls": {
+        "excluded_features": [
+            "seller_id",
+            "sdr_id",
+            "sr_id",
+            "won_date",
+            "business_segment",
+            "lead_type",
+            "lead_behaviour_profile",
+            "business_type",
+            "declared_monthly_revenue",
+            "time_to_close_days",
+            "mql_id",
+            "first_contact_date"
+        ],
+        "rationale": "Identifiers and outcome/post-close fields are excluded from prediction payloads."
+    },
+    "performance": {
+        "test_roc_auc": 0.7411545623836127,
+        "test_pr_auc": 0.3119038542505871,
+        "brier_score": 0.08282024675275647,
+        "operating_threshold": 0.1174396983931177,
+        "precision_at_threshold": 0.1926605504587156,
+        "recall_at_threshold": 0.75,
+        "f1_at_threshold": 0.30656934306569344
+    },
+    "threshold_policy": {
+        "method": "maximum_f1_on_training_out_of_fold_predictions",
+        "uses_test_labels": false,
+        "status": "illustrative_until_sdr_capacity_is_approved"
+    },
+    "limitations": [
+        "Predictors are limited to source, landing-page code and calendar signals.",
+        "A random split does not establish out-of-time generalisation.",
+        "The threshold is not final until SDR workload capacity is approved.",
+        "No causal channel-allocation or realised-return claim is supported.",
+        "No geography is available for segmented fairness assessment."
+    ],
+    "ethical_considerations": [
+        "Scores order human review and must not autonomously deny service.",
+        "Monitor performance and calibration on later lead cohorts.",
+        "CRM activity and post-outcome data must not enter this historical model."
+    ],
+    "governance": {
+        "review_schedule": "Quarterly and on every data/contract change",
+        "owner": "Data Science Team",
+        "last_updated": "2026-08-24"
+    }
+}

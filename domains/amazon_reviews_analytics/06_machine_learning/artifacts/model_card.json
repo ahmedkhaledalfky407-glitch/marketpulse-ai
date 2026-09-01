@@ -1,0 +1,58 @@
+{
+  "model_name": "Amazon Reviews Sentiment Classifier",
+  "version": "1.0",
+  "created_date": "2026-08-10",
+  "domain": "Amazon Reviews Analytics",
+  "task": "Multi-class sentiment classification",
+  "target": "rating_group (positive / neutral / negative)",
+  "algorithm": "Gradient Boosting",
+  "python_env": "Python 3.12 | pandas 3.0 | scikit-learn 1.9",
+  "features": {
+    "numeric": [
+      "text_length",
+      "text_word_count",
+      "title_length",
+      "review_count",
+      "review_lag_days",
+      "review_year",
+      "review_month",
+      "review_weekend",
+      "has_title",
+      "review_age_years"
+    ],
+    "categorical": [
+      "country",
+      "reviewer_experience"
+    ],
+    "total": 12
+  },
+  "training_data": {
+    "source": "datasets/processed/processed/amazon_reviews/amazon_reviews_cleaned.csv",
+    "n_train": 16757,
+    "n_test": 4190,
+    "test_size": 0.2,
+    "stratified": true,
+    "date_range": "2007 - 2024"
+  },
+  "performance": {
+    "cv_folds": 5,
+    "cv_f1_macro": 0.5411,
+    "test_accuracy": 0.8229,
+    "test_f1_macro": 0.5316,
+    "test_f1_weighted": 0.8018,
+    "test_roc_auc": 0.8045,
+    "baseline_f1_macro": 0.271,
+    "lift_f1_macro": 1.9617
+  },
+  "limitations": [
+    "Model uses structured metadata only \u2014 no NLP text features",
+    "Neutral class is heavily imbalanced (few neutral reviews)",
+    "No product or seller identifiers \u2014 cannot score at product/seller level",
+    "Training data covers 2007-2024 \u2014 may drift for future patterns",
+    "Cannot detect sarcasm or irony without text features"
+  ],
+  "ethical_considerations": [
+    "Geographic bias: country feature may encode cultural norms not product quality",
+    "Model should complement \u2014 not replace \u2014 human review moderation"
+  ]
+}

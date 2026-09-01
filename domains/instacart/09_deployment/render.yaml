@@ -1,0 +1,25 @@
+# Render Blueprint for the Instacart recommendation service and static console.
+# Set CORS_ORIGINS to the final frontend URL before production launch.
+services:
+  - type: web
+    name: instacart-recommendation-api
+    runtime: python
+    plan: free
+    rootDir: .
+    buildCommand: pip install -r domains/instacart/09_deployment/backend/requirements.txt
+    startCommand: uvicorn app.main:app --app-dir domains/instacart/09_deployment/backend --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12"
+      - key: MODEL_PATH
+        value: "domains/instacart/07_recommendation_system/hybrid_ranker.pkl"
+      - key: CORS_ORIGINS
+        sync: false
+
+  - type: web
+    name: instacart-recommendation-console
+    runtime: static
+    rootDir: domains/instacart/09_deployment/frontend
+    buildCommand: ""
+    staticPublishPath: .

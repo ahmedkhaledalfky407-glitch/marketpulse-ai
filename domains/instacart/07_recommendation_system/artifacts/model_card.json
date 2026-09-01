@@ -1,0 +1,29 @@
+{
+  "model_name": "Instacart Hybrid Recommender (ALS+W2V+HGB)",
+  "version": "1.0",
+  "features": [
+    "u_n_orders",
+    "u_n_items",
+    "u_reorder_rate",
+    "u_n_unique_prods",
+    "u_avg_basket",
+    "p_n_orders",
+    "p_n_users",
+    "p_reorder_rate",
+    "p_n_items",
+    "up_n_purchases",
+    "up_n_reorders",
+    "up_reorder_rate",
+    "up_days_since",
+    "up_orders_since",
+    "up_freq",
+    "up_in_history",
+    "als_score",
+    "als_rank",
+    "max_embed_sim"
+  ],
+  "n_factors": 32,
+  "embedding_dim": 32,
+  "overall_hr10": 0.985709658365566,
+  "unseen_hr10": 0.7850351542404207
+}

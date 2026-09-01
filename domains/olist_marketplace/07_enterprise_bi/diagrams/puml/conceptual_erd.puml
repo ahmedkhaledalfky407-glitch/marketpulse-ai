@@ -1,0 +1,108 @@
+@startuml Conceptual ERD
+!theme plain
+skinparam backgroundColor #FFFFFF
+skinparam handwritten false
+skinparam ranksep 35
+skinparam nodesep 25
+
+title Olist Marketplace — Conceptual Entity Relationship Diagram\nSprint 07.0 | Phase 07 Enterprise Business Intelligence
+
+entity "Customers" as C #E8F4FD {
+  *customer_id : PK <<string>>
+  --
+  customer_unique_id : string
+  zip_code_prefix : int
+  city : string
+  state : string
+}
+
+entity "Orders" as O #D4E9F7 {
+  *order_id : PK <<string>>
+  --
+  customer_id : FK <<string>>
+  order_status : string
+  purchase_timestamp : datetime
+  approved_at : datetime
+  delivered_carrier : datetime
+  delivered_customer : datetime
+  estimated_delivery : datetime
+}
+
+entity "Order_Items" as OI #BDE0FE {
+  *order_id : PK/FK <<string>>
+  *order_item_id : PK <<int>>
+  --
+  product_id : FK <<string>>
+  seller_id : FK <<string>>
+  shipping_limit : datetime
+  price : decimal
+  freight_value : decimal
+}
+
+entity "Products" as P #90E0EF {
+  *product_id : PK <<string>>
+  --
+  category_name : string
+  category_name_en : string
+  name_length : float
+  description_length : float
+  photos_qty : float
+  weight_g : float
+  length_cm : float
+  height_cm : float
+  width_cm : float
+}
+
+entity "Sellers" as S #CAF0F8 {
+  *seller_id : PK <<string>>
+  --
+  zip_code_prefix : int
+  city : string
+  state : string
+}
+
+entity "Order_Payments" as OP #F18F01 {
+  *order_id : PK/FK <<string>>
+  *payment_sequential : PK <<int>>
+  --
+  payment_type : string
+  payment_installments : int
+  payment_value : decimal
+}
+
+entity "Order_Reviews" as OR #A23B72 {
+  *review_id : PK <<string>>
+  --
+  order_id : FK <<string>>
+  review_score : int
+  comment_title : string
+  comment_message : string
+  creation_date : datetime
+  answer_timestamp : datetime
+}
+
+entity "Geolocation" as G #2E86AB {
+  *zip_code_prefix : PK <<int>>
+  --
+  lat : float
+  lng : float
+  city : string
+  state : string
+}
+
+entity "Category_Translation" as CT #2ECC71 {
+  *product_category_name : PK <<string>>
+  --
+  product_category_name_en : string
+}
+
+C ||--o{ O : places
+O ||--|{ OI : contains
+OI }|--|| P : references
+OI }|--|| S : fulfilled_by
+O ||--o{ OP : pays_with
+O ||--o{ OR : receives
+C }|--|| G : located_in
+P }|--|| CT : translated_to
+
+@enduml

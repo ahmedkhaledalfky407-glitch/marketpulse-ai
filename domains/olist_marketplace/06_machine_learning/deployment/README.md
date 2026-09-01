@@ -1,0 +1,42 @@
+# Deployment Demo — Olist Churn Predictor (Streamlit)
+
+**Domain:** Olist Marketplace Intelligence
+**Standard:** Streamlit + joblib + Python (local enterprise demo; no cloud/Docker/CI-CD)
+**Status:** 🟢 Sprint 1 (planning) complete · 🟢 Sprint 2 (implementation) complete & validated · 🟢 Sprint 3 (polish & packaging) complete · ⚪ Sprint 4 (final testing & release) pending
+
+This folder contains a lightweight Streamlit application that lets business users
+consume the approved Phase 06 churn-prediction model. Sprint 1 produced the planning
+artifacts; Sprint 2 implemented the application code below.
+
+## Planning deliverables (Sprint 1)
+1. `01_DEPLOYMENT_ARCHITECTURE.md` — solution architecture & component responsibilities
+2. `02_APPLICATION_SPECIFICATION.md` — pages, features, and behavior spec
+3. `03_USER_WORKFLOW.md` — end-to-end user journey
+4. `04_FOLDER_STRUCTURE.md` — planned repo layout
+5. `05_UI_WIREFRAME.md` — ASCII wireframes (executive style)
+6. `06_DEPLOYMENT_READINESS_REPORT.md` — readiness & gap analysis
+7. `07_ARCHITECTURE_DIAGRAM.md` (+ `07_ARCHITECTURE_DIAGRAM.puml`) — PlantUML / Mermaid diagrams
+
+## Implementation deliverables (Sprint 2)
+- `app.py` + `pages/` — Home, Churn Prediction, Business Dashboard, Model Insights, About
+- `config/`, `utils/`, `components/`, `assets/`, `artifacts/` (read-only copies), `logs/`
+- `08_VALIDATION_REPORT.md` — build & validation evidence
+
+## Portfolio deliverables (Sprint 3)
+- `DEPLOYMENT_GUIDE.md` — overview, folder structure, how to run, dependencies, screenshots, limitations
+- `assets/screenshots/` — `home.png`, `prediction.png`, `dashboard.png`, `insights.png`, `about.png`
+- `09_FINAL_VALIDATION_REPORT.md` — final testing checklist & validation evidence
+
+## Reused Phase 06 outputs (read-only)
+The Phase 06 artifacts are loaded, never modified or retrained. Copies live in
+`deployment/artifacts/`; the authoritative sources remain in `../artifacts/`.
+- `artifacts/churn_pipeline.joblib` — trained, reload-verified pipeline (preprocessing + Gradient Boosting)
+- `artifacts/model_card.json` — registry entry (v1.1-sprint2, 12 features)
+- `artifacts/metrics_report.json` — CV/test metrics, profit-optimal threshold (0.45)
+- `../06_phase06_machine_learning_notebook.ipynb` — methodology, SHAP, business recommendations
+
+## Design principles
+- **Business-first:** plain-language outputs (risk tier, drivers, recommended action), not raw scores.
+- **Governed:** the model artifact is loaded, never modified or retrained.
+- **Reproducible:** `utils/` isolates model loading, feature building, and explanation.
+- **Enterprise palette:** `#2E86AB` (primary), `#A23B72`, `#F18F01`, `#2ECC71`, `#E74C3C`, `#1F3A5F`.

@@ -1,0 +1,253 @@
+# ============================================================================
+# Enterprise E-Commerce Analytics & Data Science Platform
+# Git Ignore Configuration
+# ============================================================================
+
+# ----------------------------------------------------------------------------
+# Python
+# ----------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# ----------------------------------------------------------------------------
+# Virtual Environment
+# ----------------------------------------------------------------------------
+venv/
+env/
+ENV/
+.venv/
+.env/
+.python-version
+
+# ----------------------------------------------------------------------------
+# Jupyter Notebook
+# ----------------------------------------------------------------------------
+.ipynb_checkpoints
+*.ipynb_checkpoints/
+*.ipynbMetadata
+*.nbconvert.ipynb
+*.nbconvert.ipynbMetadata
+
+# ----------------------------------------------------------------------------
+# IDE - VS Code
+# ----------------------------------------------------------------------------
+.vscode/
+*.code-workspace
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# ----------------------------------------------------------------------------
+# IDE - PyCharm
+# ----------------------------------------------------------------------------
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# ----------------------------------------------------------------------------
+# Environment Variables
+# ----------------------------------------------------------------------------
+.env
+.env.local
+.env.*.local
+
+# ----------------------------------------------------------------------------
+# OS Generated Files
+# ----------------------------------------------------------------------------
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# ----------------------------------------------------------------------------
+# Logs
+# ----------------------------------------------------------------------------
+*.log
+logs/
+*.tmp
+
+# ----------------------------------------------------------------------------
+# Data Files — keep folder structure + README, ignore large data (download separately)
+# ----------------------------------------------------------------------------
+datasets/raw/
+datasets/processed/
+datasets/external/
+!datasets/README.md
+
+# ----------------------------------------------------------------------------
+# Model Files
+# ----------------------------------------------------------------------------
+*.pkl
+*.pickle
+*.joblib
+*.h5
+*.hdf5
+*.pb
+*.pt
+*.pth
+*.onnx
+models/
+*.model
+
+# --- Marketing Funnel deployment runtime artifacts (required by FastAPI app) ---
+!domains/olist_marketing_funnel/06_machine_learning/artifacts/conversion_pipeline.joblib
+!domains/olist_marketing_funnel/06_machine_learning/artifacts/metrics_report.json
+!domains/olist_marketing_funnel/06_machine_learning/artifacts/model_card.json
+!datasets/processed/
+!datasets/processed/processed/
+!datasets/processed/processed/marketing_funnel/
+!datasets/processed/processed/marketing_funnel/mql_unified_analytical_dataset.csv
+
+# --- Instacart Phase 06 required model artifacts (override *.pkl ignore above) ---
+!domains/instacart/06_machine_learning/model_lr.pkl
+!domains/instacart/06_machine_learning/model_hgb.pkl
+
+# --- Instacart Phase 07 required model artifacts ---
+!domains/instacart/07_recommendation_system/hybrid_ranker.pkl
+!domains/instacart/07_recommendation_system/als_model.pkl
+!domains/instacart/07_recommendation_system/item_embeddings.model
+!domains/instacart/07_recommendation_system/artifacts/model_card.json
+!domains/instacart/07_recommendation_system/artifacts/metrics_report.json
+
+# --- Instacart Phase 06/07 derived caches (large, regenerable by notebook) ---
+domains/instacart/06_machine_learning/cache_*.parquet
+domains/instacart/06_machine_learning/cache_*.npy
+domains/instacart/07_recommendation_system/cache_*.parquet
+domains/instacart/07_recommendation_system/cache_*.npy
+# ----------------------------------------------------------------------------
+# Power BI
+# ----------------------------------------------------------------------------
+*.pbix
+*.pbit
+
+# ----------------------------------------------------------------------------
+# Coverage & Testing
+# ----------------------------------------------------------------------------
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+.coverage
+
+# ----------------------------------------------------------------------------
+# Black
+# ----------------------------------------------------------------------------
+.black
+
+# ----------------------------------------------------------------------------
+# Mypy
+# ----------------------------------------------------------------------------
+.mypy_cache/
+
+# ----------------------------------------------------------------------------
+# Frontend / Build Artifacts
+# ----------------------------------------------------------------------------
+node_modules/
+*.tsbuildinfo
+coverage/
+.coverage
+
+# ----------------------------------------------------------------------------
+# Databases
+# ----------------------------------------------------------------------------
+*.sqlite
+*.db
+
+# ----------------------------------------------------------------------------
+# Rust
+# ----------------------------------------------------------------------------
+Cargo.lock
+
+# ----------------------------------------------------------------------------
+# C extensions
+# ----------------------------------------------------------------------------
+*.c
+*.cpp
+*.h
+*.hpp
+
+# ----------------------------------------------------------------------------
+# Secrets & Credentials
+# ----------------------------------------------------------------------------
+secrets/
+credentials/
+*.pem
+*.key
+*.cert
+
+# ----------------------------------------------------------------------------
+# Large Files
+# ----------------------------------------------------------------------------
+*.zip
+*.tar.gz
+*.rar
+*.7z
+
+# ----------------------------------------------------------------------------
+# Backup Files
+# ----------------------------------------------------------------------------
+*.bak
+*.backup
+*.orig
+*.swp
+*.swo
+*~
+
+# ----------------------------------------------------------------------------
+# Documentation Build
+# ----------------------------------------------------------------------------
+docs/_build/
+site/
+_build/
+
+# ----------------------------------------------------------------------------
+# Jupyter Lab
+# ----------------------------------------------------------------------------
+.jupyter/
+.jupyterlab/
+
+# ----------------------------------------------------------------------------
+# Do not ignore these files
+# ----------------------------------------------------------------------------
+!.gitignore
+!requirements.txt
+!README.md
+!LICENSE
+
+# ----------------------------------------------------------------------------
+# Local processed datasets — never commit
+# ----------------------------------------------------------------------------
+datasets/processed/
+# Instacart generated prepared datasets
+domains/instacart/03_data_preparation/data/*.parquet

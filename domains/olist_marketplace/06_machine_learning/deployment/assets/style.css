@@ -1,0 +1,75 @@
+:root {
+  --primary: #2E86AB;
+  --secondary: #A23B72;
+  --accent: #F18F01;
+  --success: #2ECC71;
+  --danger: #E74C3C;
+  --dark: #1F3A5F;
+  --grey: #7F8C8D;
+}
+
+html, body, [data-testid="stAppViewContainer"] {
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--dark);
+}
+
+[data-testid="stHeader"] {
+  background: rgba(31, 58, 95, 0.04);
+}
+
+[data-testid="stAppViewContainer"] .main .block-container {
+  padding-top: 1.6rem;
+  padding-bottom: 2rem;
+}
+
+h1, h2, h3 {
+  color: var(--dark);
+}
+
+h3 {
+  margin-top: 1.4rem;
+  margin-bottom: 0.6rem;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.stMarkdown p {
+  line-height: 1.55;
+}
+
+.app-header {
+  border-bottom: 3px solid var(--primary);
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+}
+
+.stButton > button {
+  background-color: var(--primary);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  transition: background-color 0.15s ease;
+}
+
+.stButton > button:hover {
+  background-color: var(--dark);
+}
+
+.stForm {
+  border: 1px solid #E3E8EE;
+  border-radius: 10px;
+  padding: 18px;
+  background: #FAFBFC;
+}
+
+.stFormSubmitButton > button {
+  background-color: var(--primary);
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.element-container iframe {
+  border-radius: 8px;
+}
