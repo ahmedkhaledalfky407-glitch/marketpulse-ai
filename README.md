@@ -1,5 +1,9 @@
 # MarketPulse
 
+<p align="center">
+  <img src="assets/logo.svg" alt="MarketPulse logo" width="520" />
+</p>
+
 > **MarketPulse: Turning E-Commerce Data into Smarter Business Decisions**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
