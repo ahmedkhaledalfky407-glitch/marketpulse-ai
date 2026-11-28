@@ -1,3 +1,14 @@
+---
+title: MarketPulse — Olist Churn Predictor (V2)
+emoji: 📊
+colorFrom: blue
+colorTo: indigo
+sdk: docker
+app_port: 7860
+pinned: false
+license: mit
+---
+
 # Deployment V2 — Enterprise Web Application (React 19 + FastAPI)
 
 **Domain:** Olist Marketplace Intelligence
@@ -78,6 +89,15 @@ V2 is frozen at v2.0 unless a new approved change request arrives.
   `src/vite-env.d.ts`, added 2026-11-28); `npx vite preview --port 5173`
   serves the built app, and CORS preflight from `http://localhost:5173` is
   accepted by the backend.
+
+## Hugging Face Spaces deployment (prepared 2026-11-28, not yet live)
+Single-service Docker packaging for Spaces (chosen as a faster alternative
+to Streamlit Cloud): `Dockerfile` builds the frontend and serves it together
+with the FastAPI API on port **7860** via `backend/app/hf.py`
+(same-origin, `frontend/.env.production`). Locally verified end-to-end
+(built frontend served, `/health` 200, real `/predict` 0.13711849 = V1
+parity, startup ~3s warm). Full file list, measurements and the one
+remaining account step are in `HF_SPACES.md`.
 
 ## UI polish (2026-11-28, visual only)
 Token-based redesign of `frontend/src/styles.css` + `App.tsx`: navy header

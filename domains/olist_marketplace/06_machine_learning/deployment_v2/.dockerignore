@@ -1,0 +1,13 @@
+# Build context hygiene for the Spaces/Docker image (context = deployment_v2/).
+# The frontend is rebuilt inside the image, so local build outputs and
+# dependencies must not be sent or copied in.
+frontend/node_modules
+frontend/dist
+backend/__pycache__
+backend/.pytest_cache
+backend/app/__pycache__
+backend/tests/__pycache__
+**/__pycache__
+*.pyc
+.git
+.venv

@@ -1,0 +1,11 @@
+# Runtime-only dependencies for the Hugging Face Spaces (Docker) service.
+# Mirrors backend/requirements.txt minus the test-only packages
+# (pytest / httpx), to keep the Space image lean and its cold start fast.
+fastapi>=0.110
+uvicorn>=0.29
+pydantic>=2.6
+scikit-learn>=1.4
+pandas>=2.0
+numpy>=1.26
+joblib>=1.3
+shap>=0.44
