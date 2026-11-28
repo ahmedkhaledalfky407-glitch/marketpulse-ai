@@ -1,75 +1,137 @@
+/* Olist Churn Predictor — V1 design tokens & components.
+   Palette is the project's enterprise palette (config.settings.COLORS);
+   layout/spacing follow an 8pt grid. Visual polish 2026-11-28. */
 :root {
   --primary: #2E86AB;
+  --primary-dark: #22708F;
   --secondary: #A23B72;
   --accent: #F18F01;
-  --success: #2ECC71;
-  --danger: #E74C3C;
+  --success: #1E9E5A;
+  --danger: #D64541;
   --dark: #1F3A5F;
-  --grey: #7F8C8D;
+  --ink: #22303C;
+  --grey: #5A6B7B;
+  --line: #D9E1E8;
+  --bg: #EDF1F5;
+  --surface: #FFFFFF;
+  --radius: 10px;
+  --hero-shadow: 0 1px 2px rgba(31, 58, 95, .06), 0 10px 28px rgba(31, 58, 95, .08);
 }
 
 html, body, [data-testid="stAppViewContainer"] {
   font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  color: var(--dark);
-}
-
-[data-testid="stHeader"] {
-  background: rgba(31, 58, 95, 0.04);
+  color: var(--ink);
+  background: var(--bg);
 }
 
 [data-testid="stAppViewContainer"] .main .block-container {
-  padding-top: 1.6rem;
-  padding-bottom: 2rem;
+  padding-top: 1.4rem;
+  padding-bottom: 2.4rem;
+  max-width: 1200px;
 }
 
-h1, h2, h3 {
-  color: var(--dark);
-}
+h1, h2, h3 { color: var(--dark); }
+h3 { margin-top: 1.4rem; margin-bottom: .6rem; font-size: 18px; font-weight: 700; }
+.stMarkdown p { line-height: 1.55; }
 
-h3 {
-  margin-top: 1.4rem;
-  margin-bottom: 0.6rem;
-  font-size: 18px;
-  font-weight: 700;
-}
-
-.stMarkdown p {
-  line-height: 1.55;
-}
-
+/* Header band */
 .app-header {
-  border-bottom: 3px solid var(--primary);
-  padding-bottom: 8px;
-  margin-bottom: 12px;
+  background: linear-gradient(120deg, var(--dark) 0%, #26507E 70%, var(--primary) 130%);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.4rem 1rem;
+  margin-bottom: 1.2rem;
+}
+.app-header h1 { color: #FFF; margin: 0; font-size: 1.9rem; line-height: 1.2; }
+.app-header p { color: #C9D6E3; margin: .3rem 0 0; font-size: .95rem; }
+
+/* KPI cards */
+.kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--accent);
+  border-radius: var(--radius);
+  padding: .9rem 1rem .8rem;
+  height: 100%;
+}
+.kpi-label { color: var(--grey); font-size: .78rem; font-weight: 600; letter-spacing: .02em; }
+.kpi-value { color: var(--dark); font-size: 1.45rem; font-weight: 700; font-variant-numeric: tabular-nums; margin: .15rem 0; }
+.kpi-sub { color: var(--accent); font-size: .8rem; font-weight: 600; }
+
+/* Prediction result: gauge card */
+.result-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--hero-shadow);
+  padding: 1.1rem 1.3rem 1.5rem;
+  margin: .6rem 0 1rem;
+}
+.result-top { display: flex; justify-content: space-between; align-items: flex-start; }
+.result-label { color: var(--grey); font-size: .8rem; font-weight: 600; }
+.result-value { color: var(--dark); font-size: 2.6rem; font-weight: 800; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.tier-badge {
+  background: var(--tier);
+  color: #FFF; font-weight: 700; font-size: .9rem;
+  padding: .35rem .9rem; border-radius: 999px; white-space: nowrap;
+}
+.gauge-track { position: relative; height: 14px; border-radius: 7px; overflow: visible; display: flex; margin-top: 1rem; }
+.gauge-seg { height: 100%; }
+.seg-low { width: 30%; background: #BFE7CF; border-radius: 7px 0 0 7px; }
+.seg-med { width: 15%; background: #FDE3AE; }
+.seg-high { width: 55%; background: #F6C9C6; border-radius: 0 7px 7px 0; }
+.gauge-threshold { position: absolute; top: -4px; width: 2px; height: 22px; background: var(--dark); transform: translateX(-1px); }
+.gauge-marker {
+  position: absolute; top: -6px; width: 4px; height: 26px; border-radius: 2px;
+  background: var(--dark); transform: translateX(-2px);
+  box-shadow: 0 0 0 2px #FFF;
+}
+.gauge-scale { position: relative; height: 1.1rem; margin-top: .3rem; color: var(--grey); font-size: .72rem; }
+.gauge-scale span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.gauge-scale span:first-child { transform: none; }
+.gauge-scale span:last-child { transform: translateX(-100%); }
+
+/* SHAP diverging driver bars */
+.drivers { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: .9rem 1.1rem .5rem; }
+.driver-row { display: flex; align-items: center; gap: .7rem; margin: .45rem 0; }
+.driver-name { width: 160px; text-align: right; font-size: .85rem; color: var(--ink); }
+.driver-track { flex: 1; position: relative; height: 16px; background: #F1F4F7; border-radius: 4px; }
+.driver-zero { position: absolute; left: 50%; top: 0; width: 1px; height: 100%; background: #B9C4CE; }
+.driver-fill { position: absolute; top: 2px; height: 12px; border-radius: 3px; }
+.driver-fill.pos { left: 50%; background: var(--danger); }
+.driver-fill.neg { right: 50%; background: var(--success); }
+.driver-value { width: 64px; font-size: .85rem; font-variant-numeric: tabular-nums; }
+.drivers-note { color: var(--grey); font-size: .78rem; margin-top: .4rem; }
+
+/* Portfolio mix bar */
+.mix-bar { display: flex; height: 16px; border-radius: 8px; overflow: hidden; margin: .8rem 0 .3rem; }
+.mix-seg { height: 100%; }
+.mix-legend { color: var(--grey); font-size: .8rem; }
+
+/* Metric bars (Model Insights) */
+.metrics { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: .9rem 1.1rem .5rem; margin-bottom: 1rem; }
+.metric-row { display: flex; align-items: center; gap: .7rem; margin: .45rem 0; }
+.metric-name { width: 110px; text-align: right; font-size: .85rem; }
+.metric-track { flex: 1; height: 12px; background: #EDF1F4; border-radius: 4px; }
+.metric-fill { height: 100%; background: var(--primary); border-radius: 4px; }
+.metric-value { width: 64px; font-size: .85rem; font-variant-numeric: tabular-nums; }
+
+.error-banner {
+  border: 1px solid var(--danger); background: #FDECEA; color: #7B241C;
+  padding: 1rem; border-radius: var(--radius);
 }
 
-.stButton > button {
-  background-color: var(--primary);
-  color: #FFFFFF;
-  border: none;
-  border-radius: 6px;
-  font-weight: 600;
-  padding: 0.5rem 1rem;
-  transition: background-color 0.15s ease;
+/* Streamlit chrome polish */
+.stButton > button, .stFormSubmitButton > button {
+  background-color: var(--primary); color: #FFF; border: none;
+  border-radius: 8px; font-weight: 700; padding: .55rem 1.3rem;
+  transition: background-color .15s ease;
 }
+.stButton > button:hover, .stFormSubmitButton > button:hover { background-color: var(--primary-dark); color: #FFF; }
+.stButton > button:focus-visible, .stFormSubmitButton > button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+[data-testid="stSidebar"] { background: #F7F9FB; border-right: 1px solid var(--line); }
+[data-testid="stMetricValue"] { font-variant-numeric: tabular-nums; }
+.element-container iframe { border-radius: 8px; }
 
-.stButton > button:hover {
-  background-color: var(--dark);
-}
-
-.stForm {
-  border: 1px solid #E3E8EE;
-  border-radius: 10px;
-  padding: 18px;
-  background: #FAFBFC;
-}
-
-.stFormSubmitButton > button {
-  background-color: var(--primary);
-  color: #FFFFFF;
-  font-weight: 600;
-}
-
-.element-container iframe {
-  border-radius: 8px;
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
 }

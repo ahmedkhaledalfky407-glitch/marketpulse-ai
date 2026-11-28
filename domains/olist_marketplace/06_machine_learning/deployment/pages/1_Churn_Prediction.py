@@ -9,10 +9,11 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-import pandas as pd
 import streamlit as st
 
-from components.ui import error_banner, footer, page_header
+from components.ui import (
+    drivers_chart, error_banner, footer, page_header, risk_gauge,
+)
 from config.settings import (
     APP_TITLE, DEFAULTS, FEATURE_GROUPS, FEATURE_HELP, FEATURE_LABELS,
     RISK_TIERS,
@@ -21,6 +22,13 @@ from utils.load_model import load_artifacts
 from utils.predict import predict_and_explain
 
 st.set_page_config(page_title=f"Churn Prediction — {APP_TITLE}", layout="wide")
+
+# Load the shared design-token stylesheet (app.py does the same for Home;
+# each page must inject it on its own run). Added with the 2026-11-28 UI polish.
+_css_path = Path(__file__).resolve().parent.parent / "assets" / "style.css"
+if _css_path.exists():
+    st.markdown(f"<style>{_css_path.read_text(encoding='utf-8')}</style>",
+                unsafe_allow_html=True)
 page_header("🛒 Churn Prediction",
             "Enter a customer profile to assess churn risk.")
 
@@ -59,22 +67,11 @@ if st.button("Assess churn risk", type="primary"):
     st.session_state.setdefault("portfolio", []).append(
         {"inputs": inputs, "probability": result["probability"],
          "tier": result["tier"]})
-    tier_cfg = RISK_TIERS[result["tier"]]
-    c1, c2 = st.columns(2)
-    with c1:
-        st.metric("Churn probability", f"{result['probability']:.1%}")
-        st.progress(min(max(result["probability"], 0.0), 1.0))
-    with c2:
-        st.markdown(
-            f"### <span style='color:{tier_cfg['color']}'>"
-            f"{tier_cfg['label']}</span>", unsafe_allow_html=True)
-        rec = result["recommendation"]
-        st.markdown(f"**Recommended action:** {rec['action']}  \n"
-                    f"**Owner:** {rec['owner']} · **Priority:** {rec['priority']}")
+    risk_gauge(result["probability"], result["tier"], threshold)
+    rec = result["recommendation"]
+    st.markdown(f"**Recommended action:** {rec['action']}  \n"
+                f"**Owner:** {rec['owner']} · **Priority:** {rec['priority']}")
     st.markdown("#### Top risk drivers (SHAP)")
-    drivers = result["top_drivers"]
-    chart_df = pd.DataFrame(
-        {"feature": list(drivers.keys()), "impact": list(drivers.values())})
-    st.bar_chart(chart_df.set_index("feature"))
+    drivers_chart(result["top_drivers"])
 
 footer()

@@ -54,3 +54,13 @@ four pages run with zero exceptions; clicking "Assess churn risk" with the
 default inputs returns probability 13.7% (Low Risk) with SHAP top drivers —
 identical to the V2 API result for the same inputs. Note: `utils/explain.py`
 was fixed for SHAP >= 0.44 / NumPy >= 2 (`expected_value` ndarray conversion).
+
+## UI polish (2026-11-28, visual only)
+Design-token stylesheet (`assets/style.css`, injected by every page) and
+class-based components in `components/ui.py`: navy header band, KPI cards
+with accent rules and tabular numbers, a segmented risk gauge (Low/Medium/
+High bands + 0.45 threshold tick + probability marker) with tier badge on
+the prediction result, diverging SHAP driver bars around a zero line,
+a stacked tier-mix bar on the dashboard, and labelled metric bars on
+Model Insights. No prediction logic changed; re-verified end-to-end
+(AppTest: all pages zero exceptions, predict click -> 13.7% Low Risk).

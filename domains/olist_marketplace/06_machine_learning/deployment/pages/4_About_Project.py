@@ -14,6 +14,13 @@ from components.ui import footer, page_header
 from config.settings import APP_TITLE
 
 st.set_page_config(page_title=f"About — {APP_TITLE}", layout="wide")
+
+# Load the shared design-token stylesheet (app.py does the same for Home;
+# each page must inject it on its own run). Added with the 2026-11-28 UI polish.
+_css_path = Path(__file__).resolve().parent.parent / "assets" / "style.css"
+if _css_path.exists():
+    st.markdown(f"<style>{_css_path.read_text(encoding='utf-8')}</style>",
+                unsafe_allow_html=True)
 page_header("ℹ️ About Project",
             "Methodology, dataset and how this demo was built.")
 
