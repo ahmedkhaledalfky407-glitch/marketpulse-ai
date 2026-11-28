@@ -1,0 +1,65 @@
+{
+  "model": "Gradient Boosting",
+  "features": [
+    "n_orders",
+    "total_spend",
+    "avg_order_value",
+    "total_freight",
+    "avg_review",
+    "n_reviews",
+    "n_products",
+    "n_sellers",
+    "n_categories",
+    "n_payments",
+    "avg_payment_value",
+    "late_delivery_rate"
+  ],
+  "cv_metrics": {
+    "Logistic Regression": {
+      "roc_auc": 0.5453361333981368,
+      "pr_auc": 0.29683121364633963,
+      "f1": 0.43537189929114595,
+      "recall": 0.8634897713598075,
+      "precision": 0.29107298462874664
+    },
+    "Gradient Boosting": {
+      "roc_auc": 0.7036188866623522,
+      "pr_auc": 0.4795849671842052,
+      "f1": 0.09517641102399663,
+      "recall": 0.05010830324909747,
+      "precision": 0.9482754101216286
+    }
+  },
+  "test_metrics": {
+    "roc_auc": 0.7022724828143899,
+    "pr_auc": 0.4834791321831299,
+    "f1": 0.09797112045329921,
+    "recall": 0.05159799768964189,
+    "precision": 0.9675090252707581,
+    "brier": 0.17767163579132636
+  },
+  "business_value": {
+    "cost_per_contact": 15.0,
+    "clv_recovered": 120.0,
+    "recovery_rate": 0.2,
+    "threshold": 0.45,
+    "threshold_basis": "expected_profit",
+    "f1_optimal_threshold": 0.25,
+    "contacted": 467,
+    "true_churn_contacted": 389,
+    "est_saved": 77.80000000000001,
+    "net_value_R$": 2331.000000000002
+  },
+  "selected_threshold": 0.45,
+  "churn_rate": 0.2721575367589264,
+  "train_shape": [
+    76335,
+    12
+  ],
+  "test_shape": [
+    19084,
+    12
+  ],
+  "recency_threshold_days": 365,
+  "snapshot_date": "2018-10-03"
+}

@@ -1,0 +1,65 @@
+{
+  "model": "Gradient Boosting",
+  "retrained": "2026-11-28 \u2014 rebuilt by retrain_model.py because the original churn_pipeline.joblib was never committed.",
+  "features": [
+    "n_orders",
+    "total_spend",
+    "avg_order_value",
+    "total_freight",
+    "avg_review",
+    "n_reviews",
+    "n_products",
+    "n_sellers",
+    "n_categories",
+    "n_payments",
+    "avg_payment_value",
+    "late_delivery_rate"
+  ],
+  "cv_metrics": {
+    "Logistic Regression": {
+      "roc_auc": 0.5450068111358422,
+      "pr_auc": 0.29433693185690835,
+      "f1": 0.4342529620877654,
+      "recall": 0.8552175504309083,
+      "precision": 0.29101301370692817
+    },
+    "Gradient Boosting": {
+      "roc_auc": 0.707379476753391,
+      "pr_auc": 0.4872601778918139,
+      "f1": 0.10646522376954262,
+      "recall": 0.05641088985637166,
+      "precision": 0.9490654235457828
+    }
+  },
+  "test_metrics": {
+    "roc_auc": 0.7041597049594522,
+    "pr_auc": 0.48744773778907896,
+    "f1": 0.12569184074272452,
+    "recall": 0.06777050442818637,
+    "precision": 0.8648648648648649,
+    "brier": 0.17737440099699522
+  },
+  "business_value": {
+    "cost_per_contact": 15.0,
+    "clv_recovered": 120.0,
+    "recovery_rate": 0.2,
+    "threshold": 0.45,
+    "threshold_basis": "expected_profit",
+    "contacted": 407,
+    "true_churn_contacted": 352,
+    "est_saved": 70.4,
+    "net_value_R$": 2343.0
+  },
+  "selected_threshold": 0.45,
+  "churn_rate": 0.27216516453573675,
+  "train_shape": [
+    76336,
+    12
+  ],
+  "test_shape": [
+    19084,
+    12
+  ],
+  "recency_threshold_days": 365,
+  "snapshot_date": "2018-10-03"
+}
