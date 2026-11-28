@@ -1,0 +1,40 @@
+{
+  "model_name": "Olist Customer Churn Predictor",
+  "version": "1.1-sprint2",
+  "owner": "Data Science Team",
+  "date": "2026-07-13",
+  "intended_use": "Prioritize customers for retention outreach in the Olist marketplace.",
+  "methodology": "CRISP-ML(Q); stratified 5-fold CV; baseline-first.",
+  "features": [
+    "n_orders",
+    "total_spend",
+    "avg_order_value",
+    "total_freight",
+    "avg_review",
+    "n_reviews",
+    "n_products",
+    "n_sellers",
+    "n_categories",
+    "n_payments",
+    "avg_payment_value",
+    "late_delivery_rate"
+  ],
+  "target": "churn",
+  "label_definition": "recency_days > 365 (lapsed buyer).",
+  "training_data": "olist_unified_analytical_dataset.csv (customer-aggregated).",
+  "evaluation": {
+    "cv_pr_auc": 0.4795849671842052,
+    "test_roc_auc": 0.7022724828143899,
+    "test_recall_churn": 0.05159799768964189,
+    "test_precision_churn": 0.9675090252707581,
+    "brier": 0.17767163579132636
+  },
+  "operating_threshold": 0.45,
+  "ethical_considerations": "Model may disadvantage certain customer segments; monitor for fairness. Do not use for punitive actions; retention only.",
+  "limitations": "Snapshots are historical; concept drift expected. Label definition is heuristic. No customer-demographic features used (privacy).",
+  "artifacts": [
+    "churn_pipeline.joblib",
+    "metrics_report.json",
+    "model_card.json"
+  ]
+}

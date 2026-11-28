@@ -30,7 +30,11 @@ def explain_instance(pipeline, feature_df) -> Tuple[np.ndarray, float]:
             shap_values = shap_values[1]
         base_value = explainer.expected_value
         if isinstance(base_value, (list, np.ndarray)):
-            base_value = base_value[1] if len(np.atleast_1d(base_value)) > 1 else float(base_value)
+            # Modern SHAP returns expected_value as an ndarray (one element
+            # per class, or a single element). NumPy >= 2 refuses float() on
+            # ndim >= 1 arrays, so index the positive-class (last) element
+            # before converting. Fixed 2026-11-28.
+            base_value = float(np.atleast_1d(base_value)[-1])
     else:
         # Linear fallback (e.g. future LogisticRegression swap).
         explainer = shap.LinearExplainer(clf, x_transformed)

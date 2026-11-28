@@ -251,3 +251,8 @@ _build/
 datasets/processed/
 # Instacart generated prepared datasets
 domains/instacart/03_data_preparation/data/*.parquet
+# --- Olist Phase 06 churn deployment artifacts (required by V1/V2 demo apps;
+#     added 2026-11-28 following the Marketing Funnel precedent above) ---
+!domains/olist_marketplace/06_machine_learning/artifacts/churn_pipeline.joblib
+!domains/olist_marketplace/06_machine_learning/deployment/artifacts/churn_pipeline.joblib
+!domains/olist_marketplace/06_machine_learning/deployment_v2/backend/artifacts/churn_pipeline.joblib

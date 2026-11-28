@@ -40,3 +40,17 @@ The Phase 06 artifacts are loaded, never modified or retrained. Copies live in
 - **Governed:** the model artifact is loaded, never modified or retrained.
 - **Reproducible:** `utils/` isolates model loading, feature building, and explanation.
 - **Enterprise palette:** `#2E86AB` (primary), `#A23B72`, `#F18F01`, `#2ECC71`, `#E74C3C`, `#1F3A5F`.
+
+## Verified local run (2026-11-28)
+
+```bash
+pip install streamlit scikit-learn shap joblib pandas numpy
+cd deployment
+streamlit run app.py --server.port 8501   # http://localhost:8501
+```
+
+Verified end-to-end (Streamlit AppTest + live server, HTTP 200): Home and all
+four pages run with zero exceptions; clicking "Assess churn risk" with the
+default inputs returns probability 13.7% (Low Risk) with SHAP top drivers —
+identical to the V2 API result for the same inputs. Note: `utils/explain.py`
+was fixed for SHAP >= 0.44 / NumPy >= 2 (`expected_value` ndarray conversion).

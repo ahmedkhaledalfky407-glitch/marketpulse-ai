@@ -68,3 +68,13 @@ V2 is frozen at v2.0 unless a new approved change request arrives.
 - Backend: `cd backend && pip install -r requirements.txt && uvicorn app.main:app --port 8000`
 - Frontend: `cd frontend && npm install && npm run dev` (serves on `:5173`; expects `VITE_API_BASE_URL=http://localhost:8000`)
 - See `backend/README.md` and `frontend/README.md` for full detail and CORS configuration.
+
+## Verified local run (2026-11-28)
+- Backend tests: `cd backend && pytest` → 4 passed.
+- Live API: `uvicorn app.main:app --port 8000` → `/health` ok; `POST /predict`
+  with the V1 default inputs returns probability 0.13711849 (Low) — identical
+  to V1 Streamlit for the same inputs; invalid payloads return HTTP 422.
+- Frontend: `npm install && npm run build` succeeds (requires
+  `src/vite-env.d.ts`, added 2026-11-28); `npx vite preview --port 5173`
+  serves the built app, and CORS preflight from `http://localhost:5173` is
+  accepted by the backend.
