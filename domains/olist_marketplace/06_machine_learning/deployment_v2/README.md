@@ -78,3 +78,11 @@ V2 is frozen at v2.0 unless a new approved change request arrives.
   `src/vite-env.d.ts`, added 2026-11-28); `npx vite preview --port 5173`
   serves the built app, and CORS preflight from `http://localhost:5173` is
   accepted by the backend.
+
+## UI polish (2026-11-28, visual only)
+Token-based redesign of `frontend/src/styles.css` + `App.tsx`: navy header
+band with API status pill, pill tabs, two-column predict layout, result
+hero with the same segmented risk gauge and tier badge as V1, diverging
+SHAP driver bars, dashboard stat tiles + tier-mix bar, and metric bars on
+Model Insights. Frontend still never predicts (API-only). Re-verified:
+pytest 4 passed, live /predict unchanged (0.13711849), build + preview OK.
