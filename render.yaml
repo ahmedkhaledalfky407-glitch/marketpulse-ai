@@ -1,0 +1,50 @@
+# MarketPulse V2 — Render Blueprint (FREE tier)
+# ---------------------------------------------------------------------------
+# Prepared 2026-11-29 as the free Hugging Face Spaces alternative.
+# Deploys the EXISTING deployment_v2 Docker image definition straight from
+# this GitHub repository — no manual file upload anywhere:
+#   * Render clones the repo, builds domains/.../deployment_v2/Dockerfile
+#     with that folder as the Docker context, and runs ONE container in
+#     which uvicorn serves BOTH the FastAPI API and the built React
+#     frontend (backend/app/hf.py) — the same single-service layout that
+#     was verified locally on 2026-11-28 (startup ~3 s warm, /predict
+#     0.13711849 = V1 parity).
+#   * Nothing in deployment_v2 was changed: the Dockerfile is reused
+#     exactly as-is.
+#
+# Free-tier facts this file relies on (Render official docs, checked
+# 2026-11-29, https://render.com/docs/free and /docs/web-services):
+#   * Free web service: 512 MB RAM, spins down after 15 min without
+#     inbound traffic, wakes on the next request in ~1 minute (Render
+#     shows a loading page meanwhile).
+#   * 750 free instance hours per workspace per calendar month.
+#   * NO credit card is required to sign up or to run a Free service.
+#   * A web service must bind 0.0.0.0:$PORT; PORT defaults to 10000 but
+#     can be overridden per service — the image's uvicorn is fixed to
+#     port 7860, so PORT is pinned to 7860 below.
+#
+# How to use (one-time, in Ahmed's own Render account):
+#   Render Dashboard -> New -> Blueprint -> connect GitHub ->
+#   pick ahmedkhaledalfky407-glitch/marketpulse-ai -> Apply.
+# Resulting URL will be https://marketpulse-v2.onrender.com
+# ---------------------------------------------------------------------------
+services:
+  - type: web
+    name: marketpulse-v2
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./domains/olist_marketplace/06_machine_learning/deployment_v2/Dockerfile
+    dockerContext: ./domains/olist_marketplace/06_machine_learning/deployment_v2
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      # The image's CMD is `uvicorn app.hf:app --port 7860` (fixed).
+      # Render forwards traffic to $PORT, so pin it to the same value.
+      - key: PORT
+        value: "7860"
+      # Already the image default (see deployment_v2/Dockerfile); kept
+      # explicit so the behaviour is visible in the dashboard. The
+      # frontend calls the API same-origin, so "*" is only a fallback.
+      - key: CHURN_CORS_ORIGINS
+        value: "*"
