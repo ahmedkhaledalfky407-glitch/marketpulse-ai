@@ -1,0 +1,16 @@
+# MarketPulse V1 (Streamlit) — app-level requirements for Streamlit Community Cloud.
+# Added 2026-11-29. Streamlit Cloud installs THIS file (in the app's own
+# directory) instead of the heavy repo-root requirements.txt (which pulls
+# Jupyter, spaCy, XGBoost, etc. that the demo app never imports).
+#
+# The complete third-party import set of app.py + pages/ + components/ +
+# utils/ is exactly: streamlit, pandas, numpy, scikit-learn, shap, joblib.
+# (All charts in V1 are HTML/CSS — no plotly/matplotlib needed.)
+# Floors match the versions the retrained model and the fixed SHAP explainer
+# were verified against in deployment_v2 (backend/requirements-space.txt).
+streamlit>=1.30
+pandas>=2.0
+numpy>=1.26
+scikit-learn>=1.4
+shap>=0.44
+joblib>=1.3
