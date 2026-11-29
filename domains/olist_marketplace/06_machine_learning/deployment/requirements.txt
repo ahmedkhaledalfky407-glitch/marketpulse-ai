@@ -6,11 +6,18 @@
 # The complete third-party import set of app.py + pages/ + components/ +
 # utils/ is exactly: streamlit, pandas, numpy, scikit-learn, shap, joblib.
 # (All charts in V1 are HTML/CSS — no plotly/matplotlib needed.)
-# Floors match the versions the retrained model and the fixed SHAP explainer
-# were verified against in deployment_v2 (backend/requirements-space.txt).
-streamlit>=1.30
-pandas>=2.0
-numpy>=1.26
-scikit-learn>=1.4
-shap>=0.44
-joblib>=1.3
+#
+# Versions PINNED 2026-11-29 to the exact stack verified end-to-end on
+# Python 3.11.18 (Streamlit Cloud's runtime): app boot + Churn Prediction
+# page + reference prediction 0.13711849 all pass under these versions.
+# The previous unpinned floors let the deployed environment drift, and
+# joblib.load of the pipeline artifact failed there (IndexError: pop from
+# empty list) even though the artifact itself is saved with
+# scikit-learn 1.9.1. Do not loosen these pins without re-verifying the
+# full flow on the pinned stack first.
+streamlit==1.67.0
+pandas==3.1.1
+numpy==2.4.6
+scikit-learn==1.9.1
+shap==0.51.0
+joblib==1.6.0
