@@ -1,1 +1,16 @@
-IyBNYXJrZXRQdWxzZSBWMSAoU3RyZWFtbGl0KSDigJQgYXBwLWxldmVsIHJlcXVpcmVtZW50cyBmb3IgU3RyZWFtbGl0IENvbW11bml0eSBDbG91ZC4KIyBBZGRlZCAyMDI2LTExLTI5LiBTdHJlYW1saXQgQ2xvdWQgaW5zdGFsbHMgVEhJUyBmaWxlIChpbiB0aGUgYXBwJ3Mgb3duCiMgZGlyZWN0b3J5KSBpbnN0ZWFkIG9mIHRoZSBoZWF2eSByZXBvLXJvb3QgcmVxdWlyZW1lbnRzLnR4dCAod2hpY2ggcHVsbHMKIyBKdXB5dGVyLCBzcGFDeSwgWEdCb29zdCwgZXRjLiB0aGF0IHRoZSBkZW1vIGFwcCBuZXZlciBpbXBvcnRzKS4KIwojIFRoZSBjb21wbGV0ZSB0aGlyZC1wYXJ0eSBpbXBvcnQgc2V0IG9mIGFwcC5weSArIHBhZ2VzLyArIGNvbXBvbmVudHMvICsKIyB1dGlscy8gaXMgZXhhY3RseTogc3RyZWFtbGl0LCBwYW5kYXMsIG51bXB5LCBzY2lraXQtbGVhcm4sIHNoYXAsIGpvYmxpYi4KIyAoQWxsIGNoYXJ0cyBpbiBWMSBhcmUgSFRNTC9DU1Mg4oCUIG5vIHBsb3RseS9tYXRwbG90bGliIG5lZWRlZC4pCiMgRmxvb3JzIG1hdGNoIHRoZSB2ZXJzaW9ucyB0aGUgcmV0cmFpbmVkIG1vZGVsIGFuZCB0aGUgZml4ZWQgU0hBUCBleHBsYWluZXIKIyB3ZXJlIHZlcmlmaWVkIGFnYWluc3QgaW4gZGVwbG95bWVudF92MiAoYmFja2VuZC9yZXF1aXJlbWVudHMtc3BhY2UudHh0KS4Kc3RyZWFtbGl0Pj0xLjMwCnBhbmRhcz49Mi4wCm51bXB5Pj0xLjI2CnNjaWtpdC1sZWFybj49MS40CnNoYXA+PTAuNDQKam9ibGliPj0xLjMK
+# MarketPulse V1 (Streamlit) — app-level requirements for Streamlit Community Cloud.
+# Added 2026-11-29. Streamlit Cloud installs THIS file (in the app's own
+# directory) instead of the heavy repo-root requirements.txt (which pulls
+# Jupyter, spaCy, XGBoost, etc. that the demo app never imports).
+#
+# The complete third-party import set of app.py + pages/ + components/ +
+# utils/ is exactly: streamlit, pandas, numpy, scikit-learn, shap, joblib.
+# (All charts in V1 are HTML/CSS — no plotly/matplotlib needed.)
+# Floors match the versions the retrained model and the fixed SHAP explainer
+# were verified against in deployment_v2 (backend/requirements-space.txt).
+streamlit>=1.30
+pandas>=2.0
+numpy>=1.26
+scikit-learn>=1.4
+shap>=0.44
+joblib>=1.3
