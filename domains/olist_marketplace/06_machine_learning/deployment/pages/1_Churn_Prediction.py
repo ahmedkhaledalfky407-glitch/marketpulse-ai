@@ -12,7 +12,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import streamlit as st
 
 from components.ui import (
-    drivers_chart, error_banner, footer, page_header, risk_gauge,
+    action_card, drivers_chart, error_banner, footer, inject_css,
+    page_header, risk_gauge,
 )
 from config.settings import (
     APP_TITLE, DEFAULTS, FEATURE_GROUPS, FEATURE_HELP, FEATURE_LABELS,
@@ -23,12 +24,9 @@ from utils.predict import predict_and_explain
 
 st.set_page_config(page_title=f"Churn Prediction — {APP_TITLE}", layout="wide")
 
-# Load the shared design-token stylesheet (app.py does the same for Home;
-# each page must inject it on its own run). Added with the 2026-11-28 UI polish.
-_css_path = Path(__file__).resolve().parent.parent / "assets" / "style.css"
-if _css_path.exists():
-    st.markdown(f"<style>{_css_path.read_text(encoding='utf-8')}</style>",
-                unsafe_allow_html=True)
+# Shared stylesheet via the file-relative loader in components.ui
+# (each page must inject it on its own run).
+inject_css()
 page_header("🛒 Churn Prediction",
             "Enter a customer profile to assess churn risk.")
 
@@ -44,23 +42,24 @@ threshold = artifacts["threshold"]
 
 inputs = {}
 for group, features in FEATURE_GROUPS.items():
-    st.markdown(f"#### {group}")
-    cols = st.columns(len(features))
-    for col, f in zip(cols, features):
-        with col:
-            default = DEFAULTS[f]
-            if f == "late_delivery_rate":
-                inputs[f] = st.number_input(FEATURE_LABELS[f], 0.0, 1.0,
-                                            float(default), 0.05,
-                                            help=FEATURE_HELP[f])
-            elif isinstance(default, int):
-                inputs[f] = st.number_input(FEATURE_LABELS[f], 0, 100000,
-                                            int(default), 1,
-                                            help=FEATURE_HELP[f])
-            else:
-                inputs[f] = st.number_input(FEATURE_LABELS[f], 0.0, 1e7,
-                                            float(default), 10.0,
-                                            help=FEATURE_HELP[f])
+    with st.container(border=True):
+        st.markdown(f"#### {group}")
+        cols = st.columns(len(features))
+        for col, f in zip(cols, features):
+            with col:
+                default = DEFAULTS[f]
+                if f == "late_delivery_rate":
+                    inputs[f] = st.number_input(FEATURE_LABELS[f], 0.0, 1.0,
+                                                float(default), 0.05,
+                                                help=FEATURE_HELP[f])
+                elif isinstance(default, int):
+                    inputs[f] = st.number_input(FEATURE_LABELS[f], 0, 100000,
+                                                int(default), 1,
+                                                help=FEATURE_HELP[f])
+                else:
+                    inputs[f] = st.number_input(FEATURE_LABELS[f], 0.0, 1e7,
+                                                float(default), 10.0,
+                                                help=FEATURE_HELP[f])
 
 if st.button("Assess churn risk", type="primary"):
     result = predict_and_explain(pipeline, inputs, threshold)
@@ -69,8 +68,8 @@ if st.button("Assess churn risk", type="primary"):
          "tier": result["tier"]})
     risk_gauge(result["probability"], result["tier"], threshold)
     rec = result["recommendation"]
-    st.markdown(f"**Recommended action:** {rec['action']}  \n"
-                f"**Owner:** {rec['owner']} · **Priority:** {rec['priority']}")
+    action_card(rec["action"], rec["owner"], rec["priority"],
+                result["tier"])
     st.markdown("#### Top risk drivers (SHAP)")
     drivers_chart(result["top_drivers"])
 
