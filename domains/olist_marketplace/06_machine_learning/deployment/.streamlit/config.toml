@@ -1,0 +1,13 @@
+# Streamlit theme for the Olist Churn Predictor (V1).
+# Matches the design tokens in assets/style.css / config.settings.COLORS.
+# Added with the v2 interface redesign, 2026-11-29.
+
+[theme]
+primaryColor = "#2E86AB"
+backgroundColor = "#EDF1F5"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#22303C"
+font = "sans serif"
+
+[server]
+headless = true
