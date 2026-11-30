@@ -12,18 +12,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import pandas as pd
 import streamlit as st
 
-from components.ui import error_banner, footer, metric_bars, page_header
+from components.ui import error_banner, footer, inject_css, metric_bars, page_header
 from config.settings import APP_TITLE
 from utils.load_model import load_artifacts
 
 st.set_page_config(page_title=f"Model Insights — {APP_TITLE}", layout="wide")
 
-# Load the shared design-token stylesheet (app.py does the same for Home;
-# each page must inject it on its own run). Added with the 2026-11-28 UI polish.
-_css_path = Path(__file__).resolve().parent.parent / "assets" / "style.css"
-if _css_path.exists():
-    st.markdown(f"<style>{_css_path.read_text(encoding='utf-8')}</style>",
-                unsafe_allow_html=True)
+# Shared stylesheet via the file-relative loader in components.ui.
+inject_css()
 page_header("🧠 Model Insights",
             "Governance, evaluation metrics and known limitations.")
 
