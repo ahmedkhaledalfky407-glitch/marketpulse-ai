@@ -1,6 +1,11 @@
 /* Olist Churn Predictor — V1 design tokens & components.
    Palette is the project's enterprise palette (config.settings.COLORS);
-   layout/spacing follow an 8pt grid. Visual polish 2026-11-28. */
+   layout/spacing follow an 8pt grid.
+   v2 redesign 2026-11-29: modern SaaS look — Inter type, layered hero,
+   elevated cards with hover lift, feature/action cards, sidebar polish.
+   Visual only — no behaviour changes. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
 :root {
   --primary: #2E86AB;
   --primary-dark: #22708F;
@@ -14,35 +19,43 @@
   --line: #D9E1E8;
   --bg: #EDF1F5;
   --surface: #FFFFFF;
-  --radius: 10px;
-  --hero-shadow: 0 1px 2px rgba(31, 58, 95, .06), 0 10px 28px rgba(31, 58, 95, .08);
+  --radius: 14px;
+  --hero-shadow: 0 1px 2px rgba(31, 58, 95, .05), 0 12px 32px rgba(31, 58, 95, .10);
+  --card-shadow: 0 1px 2px rgba(31, 58, 95, .05), 0 4px 14px rgba(31, 58, 95, .06);
 }
 
 html, body, [data-testid="stAppViewContainer"] {
-  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   color: var(--ink);
   background: var(--bg);
 }
 
 [data-testid="stAppViewContainer"] .main .block-container {
-  padding-top: 1.4rem;
-  padding-bottom: 2.4rem;
-  max-width: 1200px;
+  padding-top: 1.6rem;
+  padding-bottom: 2.6rem;
+  max-width: 1240px;
 }
 
-h1, h2, h3 { color: var(--dark); }
+h1, h2, h3 { color: var(--dark); letter-spacing: -.01em; }
 h3 { margin-top: 1.4rem; margin-bottom: .6rem; font-size: 18px; font-weight: 700; }
-.stMarkdown p { line-height: 1.55; }
+.stMarkdown p { line-height: 1.6; }
+footer { visibility: hidden; }
 
-/* Header band */
+/* Header band — layered gradient with a soft glow */
 .app-header {
-  background: linear-gradient(120deg, var(--dark) 0%, #26507E 70%, var(--primary) 130%);
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(560px 220px at 88% -30%, rgba(241, 143, 1, .35), rgba(241, 143, 1, 0) 60%),
+    radial-gradient(700px 300px at 8% 120%, rgba(46, 134, 171, .55), rgba(46, 134, 171, 0) 60%),
+    linear-gradient(118deg, var(--dark) 0%, #26507E 68%, var(--primary) 135%);
   border-radius: var(--radius);
-  padding: 1.1rem 1.4rem 1rem;
-  margin-bottom: 1.2rem;
+  padding: 1.5rem 1.7rem 1.35rem;
+  margin-bottom: 1.4rem;
+  box-shadow: var(--hero-shadow);
 }
-.app-header h1 { color: #FFF; margin: 0; font-size: 1.9rem; line-height: 1.2; }
-.app-header p { color: #C9D6E3; margin: .3rem 0 0; font-size: .95rem; }
+.app-header h1 { color: #FFF; margin: 0; font-size: 2.05rem; font-weight: 800; line-height: 1.15; }
+.app-header p { color: #C9D6E3; margin: .35rem 0 0; font-size: .98rem; }
 
 /* KPI cards */
 .kpi-card {
@@ -50,12 +63,49 @@ h3 { margin-top: 1.4rem; margin-bottom: .6rem; font-size: 18px; font-weight: 700
   border: 1px solid var(--line);
   border-top: 4px solid var(--accent);
   border-radius: var(--radius);
-  padding: .9rem 1rem .8rem;
+  padding: 1rem 1.1rem .9rem;
   height: 100%;
+  box-shadow: var(--card-shadow);
+  transition: transform .16s ease, box-shadow .16s ease;
 }
-.kpi-label { color: var(--grey); font-size: .78rem; font-weight: 600; letter-spacing: .02em; }
-.kpi-value { color: var(--dark); font-size: 1.45rem; font-weight: 700; font-variant-numeric: tabular-nums; margin: .15rem 0; }
+.kpi-card:hover { transform: translateY(-2px); box-shadow: var(--hero-shadow); }
+.kpi-label { color: var(--grey); font-size: .76rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
+.kpi-value { color: var(--dark); font-size: 1.5rem; font-weight: 800; font-variant-numeric: tabular-nums; margin: .2rem 0 .1rem; }
 .kpi-sub { color: var(--accent); font-size: .8rem; font-weight: 600; }
+
+/* Home feature cards */
+.feature-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.05rem 1.15rem 1rem;
+  height: 100%;
+  box-shadow: var(--card-shadow);
+  transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease;
+}
+.feature-card:hover { transform: translateY(-2px); border-color: var(--primary); box-shadow: var(--hero-shadow); }
+.feature-icon { font-size: 1.5rem; line-height: 1; }
+.feature-title { color: var(--dark); font-weight: 700; font-size: 1.02rem; margin: .5rem 0 .3rem; }
+.feature-text { color: var(--grey); font-size: .88rem; line-height: 1.55; }
+
+/* Prediction recommendation card */
+.action-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--tier);
+  border-radius: var(--radius);
+  box-shadow: var(--card-shadow);
+  padding: 1rem 1.2rem .9rem;
+  margin: .2rem 0 1.1rem;
+}
+.action-head { display: flex; justify-content: space-between; align-items: center; }
+.action-title { color: var(--grey); font-size: .76rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+.priority-chip {
+  background: var(--tier); color: #FFF; font-weight: 700; font-size: .75rem;
+  padding: .18rem .6rem; border-radius: 999px;
+}
+.action-body { color: var(--dark); font-weight: 700; font-size: 1.05rem; margin: .35rem 0 .15rem; }
+.action-owner { color: var(--grey); font-size: .85rem; }
 
 /* Prediction result: gauge card */
 .result-card {
@@ -63,12 +113,12 @@ h3 { margin-top: 1.4rem; margin-bottom: .6rem; font-size: 18px; font-weight: 700
   border: 1px solid var(--line);
   border-radius: var(--radius);
   box-shadow: var(--hero-shadow);
-  padding: 1.1rem 1.3rem 1.5rem;
+  padding: 1.2rem 1.4rem 1.6rem;
   margin: .6rem 0 1rem;
 }
 .result-top { display: flex; justify-content: space-between; align-items: flex-start; }
-.result-label { color: var(--grey); font-size: .8rem; font-weight: 600; }
-.result-value { color: var(--dark); font-size: 2.6rem; font-weight: 800; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.result-label { color: var(--grey); font-size: .8rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+.result-value { color: var(--dark); font-size: 2.7rem; font-weight: 800; line-height: 1.05; font-variant-numeric: tabular-nums; }
 .tier-badge {
   background: var(--tier);
   color: #FFF; font-weight: 700; font-size: .9rem;
@@ -91,7 +141,7 @@ h3 { margin-top: 1.4rem; margin-bottom: .6rem; font-size: 18px; font-weight: 700
 .gauge-scale span:last-child { transform: translateX(-100%); }
 
 /* SHAP diverging driver bars */
-.drivers { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: .9rem 1.1rem .5rem; }
+.drivers { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: .9rem 1.1rem .5rem; box-shadow: var(--card-shadow); }
 .driver-row { display: flex; align-items: center; gap: .7rem; margin: .45rem 0; }
 .driver-name { width: 160px; text-align: right; font-size: .85rem; color: var(--ink); }
 .driver-track { flex: 1; position: relative; height: 16px; background: #F1F4F7; border-radius: 4px; }
@@ -108,11 +158,11 @@ h3 { margin-top: 1.4rem; margin-bottom: .6rem; font-size: 18px; font-weight: 700
 .mix-legend { color: var(--grey); font-size: .8rem; }
 
 /* Metric bars (Model Insights) */
-.metrics { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: .9rem 1.1rem .5rem; margin-bottom: 1rem; }
+.metrics { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: .9rem 1.1rem .5rem; margin-bottom: 1rem; box-shadow: var(--card-shadow); }
 .metric-row { display: flex; align-items: center; gap: .7rem; margin: .45rem 0; }
 .metric-name { width: 110px; text-align: right; font-size: .85rem; }
 .metric-track { flex: 1; height: 12px; background: #EDF1F4; border-radius: 4px; }
-.metric-fill { height: 100%; background: var(--primary); border-radius: 4px; }
+.metric-fill { height: 100%; background: linear-gradient(90deg, var(--primary-dark), var(--primary)); border-radius: 4px; }
 .metric-value { width: 64px; font-size: .85rem; font-variant-numeric: tabular-nums; }
 
 .error-banner {
@@ -122,15 +172,35 @@ h3 { margin-top: 1.4rem; margin-bottom: .6rem; font-size: 18px; font-weight: 700
 
 /* Streamlit chrome polish */
 .stButton > button, .stFormSubmitButton > button {
-  background-color: var(--primary); color: #FFF; border: none;
-  border-radius: 8px; font-weight: 700; padding: .55rem 1.3rem;
-  transition: background-color .15s ease;
+  background: linear-gradient(180deg, var(--primary), var(--primary-dark));
+  color: #FFF; border: none;
+  border-radius: 10px; font-weight: 700; padding: .6rem 1.5rem;
+  box-shadow: 0 2px 8px rgba(46, 134, 171, .35);
+  transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
 }
-.stButton > button:hover, .stFormSubmitButton > button:hover { background-color: var(--primary-dark); color: #FFF; }
+.stButton > button:hover, .stFormSubmitButton > button:hover {
+  color: #FFF; filter: brightness(1.07); transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(46, 134, 171, .4);
+}
 .stButton > button:focus-visible, .stFormSubmitButton > button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-[data-testid="stSidebar"] { background: #F7F9FB; border-right: 1px solid var(--line); }
+[data-testid="stSidebar"] {
+  background: linear-gradient(180deg, #16283F 0%, var(--dark) 55%, #26507E 100%);
+  border-right: none;
+}
+[data-testid="stSidebar"] * { color: #E7EEF5 !important; }
+[data-testid="stSidebar"] a { border-radius: 8px; }
+[data-testid="stSidebar"] a:hover { background: rgba(255, 255, 255, .08); }
+[data-testid="stSidebarNav"] { padding-top: .8rem; }
 [data-testid="stMetricValue"] { font-variant-numeric: tabular-nums; }
+[data-testid="stNumberInput"] input { border-radius: 8px; }
+[data-testid="stExpander"] { border-radius: var(--radius); }
+[data-testid="stDataFrame"] { border-radius: var(--radius); overflow: hidden; }
 .element-container iframe { border-radius: 8px; }
+a[data-testid="stPageLink"] {
+  border: 1px solid var(--line); border-radius: 10px; background: var(--surface);
+  padding: .35rem .7rem; transition: border-color .15s ease, transform .15s ease;
+}
+a[data-testid="stPageLink"]:hover { border-color: var(--primary); transform: translateY(-1px); }
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }

@@ -10,9 +10,59 @@ shared with V2 — a segmented risk gauge (Low/Medium/High bands with the
 operating-threshold tick) and diverging SHAP driver bars around a zero line.
 """
 
+from pathlib import Path
+
 import streamlit as st
 
 from config.settings import APP_TITLE, APP_VERSION, COLORS, RISK_TIERS
+
+_CSS_PATH = Path(__file__).resolve().parent.parent / "assets" / "style.css"
+
+
+def inject_css() -> None:
+    """Inject the shared stylesheet, resolved relative to this file.
+
+    The previous Home-page loader used a working-directory-relative path,
+    which misses on Streamlit Cloud (the app then renders unstyled).
+    Every page should call this instead of reading the file itself.
+    """
+    if _CSS_PATH.exists():
+        st.markdown(
+            f"<style>{_CSS_PATH.read_text(encoding='utf-8')}</style>",
+            unsafe_allow_html=True,
+        )
+
+
+def feature_card(icon: str, title: str, text: str) -> None:
+    """Navigation feature card used on the Home page."""
+    st.markdown(
+        f"""
+        <div class="feature-card">
+          <div class="feature-icon">{icon}</div>
+          <div class="feature-title">{title}</div>
+          <div class="feature-text">{text}</div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
+def action_card(action: str, owner: str, priority: str, tier: str) -> None:
+    """Styled recommendation card shown under the prediction gauge."""
+    cfg = RISK_TIERS[tier]
+    st.markdown(
+        f"""
+        <div class="action-card" style="--tier:{cfg['color']}">
+          <div class="action-head">
+            <span class="action-title">Recommended action</span>
+            <span class="priority-chip">{priority}</span>
+          </div>
+          <div class="action-body">{action}</div>
+          <div class="action-owner">Owner: {owner}</div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
 
 def page_header(title: str, subtitle: str = "") -> None:

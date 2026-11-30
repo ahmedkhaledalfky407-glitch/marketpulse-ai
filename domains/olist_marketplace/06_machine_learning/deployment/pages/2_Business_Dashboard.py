@@ -13,18 +13,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import pandas as pd
 import streamlit as st
 
-from components.ui import footer, kpi_card, page_header, tier_mix_bar
+from components.ui import footer, inject_css, kpi_card, page_header, tier_mix_bar
 from config.settings import APP_TITLE, COLORS, RECOVERY
 
 st.set_page_config(page_title=f"Business Dashboard — {APP_TITLE}",
                    layout="wide")
 
-# Load the shared design-token stylesheet (app.py does the same for Home;
-# each page must inject it on its own run). Added with the 2026-11-28 UI polish.
-_css_path = Path(__file__).resolve().parent.parent / "assets" / "style.css"
-if _css_path.exists():
-    st.markdown(f"<style>{_css_path.read_text(encoding='utf-8')}</style>",
-                unsafe_allow_html=True)
+# Shared stylesheet via the file-relative loader in components.ui.
+inject_css()
 page_header("📊 Business Dashboard",
             "Session risk portfolio and estimated retention opportunity.")
 
