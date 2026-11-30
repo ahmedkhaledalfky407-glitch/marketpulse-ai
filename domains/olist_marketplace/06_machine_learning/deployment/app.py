@@ -6,17 +6,11 @@ This is the Streamlit entry point. Streamlit automatically discovers the
 
 import streamlit as st
 
-from components.ui import error_banner, footer, kpi_card, page_header
+from components.ui import (
+    error_banner, feature_card, footer, inject_css, kpi_card, page_header,
+)
 from config.settings import APP_SUBTITLE, APP_TITLE, COLORS
 from utils.load_model import load_artifacts
-
-
-def _load_css() -> None:
-    try:
-        with open("assets/style.css", "r", encoding="utf-8") as fh:
-            st.markdown(f"<style>{fh.read()}</style>", unsafe_allow_html=True)
-    except FileNotFoundError:
-        pass
 
 
 def main() -> None:
@@ -26,7 +20,7 @@ def main() -> None:
         layout="wide",
         initial_sidebar_state="expanded",
     )
-    _load_css()
+    inject_css()
     page_header(APP_TITLE, APP_SUBTITLE)
 
     try:
@@ -73,16 +67,34 @@ def main() -> None:
         )
 
     st.markdown("### What you can do")
-    st.markdown(
-        "- **🛒 Churn Prediction** — enter a customer's profile and get a churn risk "
-        "score, risk tier, recommended action, and SHAP-based risk drivers.<br>"
-        "- **📊 Business Dashboard** — review the live session risk portfolio and "
-        "estimated retention opportunities.<br>"
-        "- **🧠 Model Insights** — inspect model governance, evaluation metrics and "
-        "limitations.<br>"
-        "- **ℹ️ About Project** — understand the methodology and dataset.",
-        unsafe_allow_html=True,
-    )
+    fc1, fc2, fc3, fc4 = st.columns(4)
+    with fc1:
+        feature_card(
+            "🛒", "Churn Prediction",
+            "Enter a customer's profile and get a churn risk score, risk tier, "
+            "recommended action, and SHAP-based risk drivers.")
+    with fc2:
+        feature_card(
+            "📊", "Business Dashboard",
+            "Review the live session risk portfolio and estimated retention "
+            "opportunities.")
+    with fc3:
+        feature_card(
+            "🧠", "Model Insights",
+            "Inspect model governance, evaluation metrics and limitations.")
+    with fc4:
+        feature_card(
+            "ℹ️", "About Project",
+            "Understand the methodology, label definition and dataset.")
+    lc1, lc2, lc3, lc4 = st.columns(4)
+    with lc1:
+        st.page_link("pages/1_Churn_Prediction.py", label="Start an assessment →")
+    with lc2:
+        st.page_link("pages/2_Business_Dashboard.py", label="Open the dashboard →")
+    with lc3:
+        st.page_link("pages/3_Model_Insights.py", label="Explore the model →")
+    with lc4:
+        st.page_link("pages/4_About_Project.py", label="About the project →")
 
     st.info(
         "This is a local demonstration. Predictions use a pre-trained model and are "
